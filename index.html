@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liya</title>
+  <style>
+    :root {
+      --bg: #fef08a;
+      --text: #14532d;
+      --muted: #166534;
+      --border: rgba(20, 83, 45, 0.35);
+      --link: #854d0e;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d17;
+        --text: #86efac;
+        --muted: #4ade80;
+        --border: rgba(134, 239, 172, 0.3);
+        --link: #facc15;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      max-width: 42rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    header {
+      padding-bottom: 1.5rem;
+    }
+
+    .photo {
+      display: block;
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .photo[hidden] {
+      display: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+    }
+
+    section {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      gap: 0.5rem 1rem;
+    }
+
+    dt {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover,
+    a:focus-visible {
+      opacity: 0.8;
+    }
+
+    @media (max-width: 30rem) {
+      body {
+        padding: 1.75rem 1rem 3rem;
+      }
+
+      dl {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+
+      dt {
+        margin-top: 0.5rem;
+      }
+
+      dt:first-child {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img id="profile-photo" class="photo" src="photo.jpg" alt="Liya" width="64" height="64" hidden>
+    <h1>Liya 🌌</h1>
+    <p class="subtitle">Mysuru, Engineering College ✨</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">🪐 About</h2>
+      <dl>
+        <dt>Name</dt>
+        <dd>Liya</dd>
+        <dt>City</dt>
+        <dd>Mysuru</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="work-heading">
+      <h2 id="work-heading">🔭 Work</h2>
+      <dl>
+        <dt>Institution</dt>
+        <dd>Engineering College</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">🌠 Contact</h2>
+      <dl>
+        <dt>Email</dt>
+        <dd><a href="mailto:gsssietw@gmail.com">gsssietw@gmail.com</a></dd>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var img = document.getElementById("profile-photo");
+      if (!img) return;
+      function show() {
+        if (img.naturalWidth > 0) img.hidden = false;
+      }
+      function hide() {
+        img.remove();
+      }
+      if (img.complete) {
+        if (img.naturalWidth > 0) show();
+        else hide();
+      } else {
+        img.addEventListener("load", show);
+        img.addEventListener("error", hide);
+      }
+    })();
+  </script>
+</body>
+</html>
